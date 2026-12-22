@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kirim ke Apps Script</title>
+</head>
+<body style="font-family: sans-serif; max-width: 480px; margin: 40px auto;">
+  <h2>Form Web</h2>
+  <form id="gasForm">
+    <input type="text" name="nama" placeholder="Nama kamu" required style="width:100%;padding:8px;margin-bottom:10px;" />
+    <button type="submit" style="padding:10px 16px;">Kirim</button>
+  </form>
+  <p id="status"></p>
+
+  <script>
+    const URL_GAS = "https://script.google.com/macros/s/AKfycbyi60TtSiArjFNKgoN1QVtSEMvhgojpfGE-mF9cxPWSP8xFVcB5snU8DYNVN2k0HHYN/exec";
+    const form = document.getElementById("gasForm");
+    const statusEl = document.getElementById("status");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      statusEl.textContent = "Mengirim...";
+
+      const body = new URLSearchParams(new FormData(form));
+      try {
+        await fetch(URL_GAS, {
+          method: "POST",
+          mode: "no-cors",
+          body
+        });
+        statusEl.textContent = "Terkirim! Cek Sheet / log Apps Script kamu.";
+        form.reset();
+      } catch (err) {
+        statusEl.textContent = "Gagal kirim: " + err.message;
+      }
+    });
+  </script>
+</body>
+</html>
